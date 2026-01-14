@@ -13,7 +13,7 @@ export default function Home() {
       </div>
 
       <div className="col-span-1">
-        <div className="sticky top-4 h-[85vh]">
+       <div className="sticky top-4 h-[85vh] overflow-y-auto no-scrollbar">
           <h2 className="text-sm font-semibold mb-2 text-gray-400">
             Live Feed
           </h2>

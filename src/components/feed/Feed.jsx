@@ -22,10 +22,13 @@ export default function Feed() {
   ].sort((a, b) => b.createdAt - a.createdAt);
 
   return (
-    <div className="bg-zinc-900 text-gray-200 rounded-lg p-4
-                    min-h-[200px] w-full">
+    <div className="
+  bg-zinc-900 text-gray-200 rounded-lg p-4 w-full
+  h-[60vh] lg:h-full
+  overflow-y-auto no-scrollbar
+">
 
-      {/* EMPTY STATE (CRITICAL FIX) */}
+
       {feedItems.length === 0 && (
         <div className="text-sm text-gray-400 text-center py-8">
           Live feed is empty  
@@ -34,7 +37,6 @@ export default function Feed() {
         </div>
       )}
 
-      {/* FEED ITEMS */}
       <div className="space-y-2">
         {feedItems.map((item) => (
           <FeedItem key={item.id} text={item.text} />
