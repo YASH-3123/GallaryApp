@@ -4,7 +4,7 @@ import EmojiPicker from "emoji-picker-react";
 import { db } from "../../db/instant";
 import { useAppStore } from "../../store/useAppStore";
 
-const DEFAULT_EMOJIS = ["❤️", "🔥", "👍"];
+const DEFAULT_EMOJIS = ["❤️", "👍"];
 
 export default function EmojiBar({ imageId }) {
   const user = useAppStore((s) => s.user);
@@ -42,7 +42,6 @@ export default function EmojiBar({ imageId }) {
     setOpen(true);
   };
 
-  // ✅ Close on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (pickerRef.current && !pickerRef.current.contains(e.target)) {
@@ -93,7 +92,6 @@ export default function EmojiBar({ imageId }) {
               top: pickerPos.y
             }}
           >
-            {/* ❌ optional close button */}
             <div className="flex justify-end mb-1">
               <button
                 onClick={() => setOpen(false)}

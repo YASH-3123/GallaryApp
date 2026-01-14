@@ -13,16 +13,14 @@ export default function GalleryGrid() {
 
   const { data, isLoading } = useGallery(page);
 
-  // Append images + store globally
   useEffect(() => {
     if (data && data.length > 0) {
       setImages((prev) => [...prev, ...data]);
-      addImages(data); // 🔥 store images by id for Feed "view"
+      addImages(data); 
       isFetchingRef.current = false;
     }
   }, [data, addImages]);
 
-  // Infinite scroll observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -50,14 +48,12 @@ export default function GalleryGrid() {
 
   return (
     <>
-      {/* Pinterest / Masonry layout */}
       <div className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4">
         {images.map((img) => (
           <ImageCard key={img.id} image={img} />
         ))}
       </div>
 
-      {/* Observer target */}
       <div ref={loadMoreRef} className="h-20" />
 
       {isLoading && (

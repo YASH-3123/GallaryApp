@@ -6,37 +6,40 @@ export default function ImageModal() {
   const image = useAppStore((s) => s.selectedImage);
   const clear = useAppStore((s) => s.clearSelectedImage);
 
-  if (!image) return null;
+  if (!image || !image.urls) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-  <div className="bg-white dark:bg-zinc-900 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col md:flex-row">
+    <div className="fixed inset-0 z-50 bg-black/80 overflow-y-auto">
+      
+      <button
+        onClick={clear}
+        className="fixed top-3 right-3 z-50 text-white text-xl"
+      >
+        ✕
+      </button>
 
+      <div className="max-w-5xl mx-auto p-4">
         
-        {/* Image section */}
-        <div className="flex-1 flex items-center justify-center bg-black">
-          <img
-            src={image.urls.regular}
-            alt=""
-            className="max-h-[90vh] w-auto object-contain"
-          />
-        </div>
-
-        {/* Interaction section */}
-        <div className="w-full md:w-[350px] p-4 flex flex-col gap-3 overflow-y-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-4 items-start">
           
-          {/* Emojis */}
-          <EmojiBar imageId={image.id} />
+          <div className="flex justify-center bg-black rounded-xl">
+            <img
+              src={image.urls.regular}
+              alt=""
+              className="
+                w-full
+                max-h-[75vh]
+                object-contain
+                rounded-xl
+              "
+            />
+          </div>
 
-          {/* Comments */}
-          <CommentBox imageId={image.id} />
+          <div className="space-y-3">
+            <EmojiBar imageId={image.id} />
+            <CommentBox imageId={image.id} />
+          </div>
 
-          <button
-            onClick={clear}
-            className="mt-auto text-sm text-red-500 self-end"
-          >
-            Close
-          </button>
         </div>
       </div>
     </div>

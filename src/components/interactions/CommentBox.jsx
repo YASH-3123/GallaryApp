@@ -30,26 +30,51 @@ export default function CommentBox({ imageId }) {
   };
 
   return (
-    <div>
-      <div className="space-y-1 max-h-40 overflow-y-auto">
+    <div className="bg-zinc-900 rounded-lg p-3 space-y-3">
+      
+      {/* Comment list */}
+      <div className="max-h-48 overflow-y-auto space-y-2">
         {data?.comments?.map((c) => (
-          <p key={c.id}>
-            <b>{c.user}:</b> {c.text}
-          </p>
+          <div
+            key={c.id}
+            className="bg-black/40 border border-white/10 rounded-md px-3 py-2 text-sm text-gray-200"
+          >
+            <span className="font-semibold text-gray-300">
+              {c.user}
+            </span>
+            <span className="ml-2 text-gray-200">{c.text}</span>
+          </div>
         ))}
       </div>
 
+      {/* Input */}
       <input
-        className="border p-2 w-full mt-2"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Write a comment..."
         onKeyDown={(e) => e.key === "Enter" && submit()}
+        placeholder="Write a comment..."
+        className="
+          w-full
+          bg-black
+          text-gray-200
+          placeholder-gray-500
+          border border-white/10
+          rounded-md
+          px-3 py-2
+          outline-none
+          focus:ring-1 focus:ring-white/20
+        "
       />
 
+      {/* Send button */}
       <button
         onClick={submit}
-        className="mt-2 text-blue-600 text-sm"
+        className="
+          text-sm
+          text-blue-400
+          hover:text-blue-300
+          self-end
+        "
       >
         Send
       </button>
